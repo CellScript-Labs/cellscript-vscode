@@ -11,7 +11,7 @@
   "Lock": {
     "prefix": "lock",
     "body": [
-      "lock ${1:name}(protected ${2:cell}: ${3:CellType}, witness ${4:arg}: ${5:Address}, lock_args ${6:owner}: ${7:Address}) -> bool {",
+      "lock ${1:name}(protected ${2:cell}: ${3:CellType}, witness ${4:arg}: ${5:Address}, lock_args ${6:owner}: ${7:Address}) {",
       "    require ${6} == ${2}.owner;",
       "    require ${4} == ${6};",
       "    true",
@@ -307,20 +307,6 @@
     "prefix": "std-cell-same-type",
     "body": [
       "std::cell::same_type(${1:output}, ${2:input});"
-    ],
-    "description": "Require output.type_hash == input.type_hash"
-  },
-  "Stdlib Preserve Lock": {
-    "prefix": "std-cell-preserve-lock",
-    "body": [
-      "std::cell::preserve_lock(${1:output}, ${2:input});"
-    ],
-    "description": "Require output.lock_hash == input.lock_hash"
-  },
-  "Stdlib Preserve Type": {
-    "prefix": "std-cell-preserve-type",
-    "body": [
-      "std::cell::preserve_type(${1:output}, ${2:input});"
     ],
     "description": "Require output.type_hash == input.type_hash"
   },
