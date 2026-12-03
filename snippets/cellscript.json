@@ -243,15 +243,6 @@
     ],
     "description": "Fail the current script if a condition is false"
   },
-  "Require Block": {
-    "prefix": "require-block",
-    "body": [
-      "require {",
-      "    ${1:condition},",
-      "};"
-    ],
-    "description": "Group multiple require conditions in an anonymous block"
-  },
   "Aggregate Sum": {
     "prefix": "assert-sum",
     "body": [
