@@ -118,11 +118,11 @@ For package-based projects, run package commands from a file under the nearest `
 
 ## Authoring Model
 
-This README documents the Edition 2027 authoring-v14 source contract. The extension follows
+This README documents the Edition 2027 authoring-v16 source contract. The extension follows
 the current CellScript action surface: typed transaction views, finite
 invariant quantifiers, bounded collections, type validity, explicit borrow
 regions, concrete payload enums, generic value declarations, explicit
-`public`/`public(package)`/`private` visibility, labeled `break`/`continue`
+`pub`/`pub(package)`/`private` visibility, labeled `break`/`continue`
 control flow, and LS-IDL validation, binding, and lookup commands:
 
 ```cellscript
@@ -157,13 +157,20 @@ declared graph identities; flow edges require semicolons.
 
 General `&mut T` references and `launch` are reserved executable boundaries.
 Mutable local values and admitted read-only borrow scopes keep their own
-contracts. Explicit visibility is recommended for reusable interfaces; omitted
-visibility retains the compiler's `implicit-public` compatibility rule.
+contracts. Named declarations default to module-private. Use `pub` to
+export a name or `pub(package)` to share it within a package.
+
+Declare Cell-backed types with `resource`. The `resource-pool` snippet
+exports a replaceable pool. The `resource-claim` snippet uses
+`claim_to(Token)` and expects a non-claimable Token resource in scope.
+The scheduler resolves conflicts from concrete Cell accesses. A resource
+declaration gives no permission to run transactions in parallel.
 
 The extension checks `cellc language-contract --json` for CLI commands and the
 LSP initialization contract for language features. Both must report
-`cellscript-source-semantics-2027-0.33-authoring-v14`, Edition 2027 and Unicode
-17.0.0. A matching Cargo release number alone is insufficient. On mismatch,
+`cellscript-source-semantics-2027-0.33-authoring-v16`, Edition 2027,
+`cellscript-failure-abi-v1` and Unicode 17.0.0. A matching Cargo release
+number alone is insufficient. On mismatch,
 select a matching compiler with `cellscript.compilerPath` and restart the
 language server. Constructors use `new Type { ... }`; generic calls use
 `function::<Type>(...)`. Attributes precede visibility, and declaration fields
@@ -179,6 +186,9 @@ npm run validate
 ```
 
 `npm run validate` builds the bundled extension and checks the manifest, grammar, snippets, language configuration, commands, settings, and runtime wiring.
+Set `CELLSCRIPT_EDITOR_TEST_CELLC` to an absolute path to `cellc` to also
+compare the CLI and language server contracts and compile the three
+resource snippets with independent artifact verification.
 
 ## Packaging
 

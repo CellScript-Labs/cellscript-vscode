@@ -167,7 +167,8 @@ for (const token of [
   "i32",
   "ScriptHash",
   "type_script",
-  "lock_script",
+  "resource",
+  "claim_to",
   "type_group",
   "group_input",
   "group_output",
@@ -276,7 +277,7 @@ for (const token of [
   "selection ranges",
   "document symbols",
   "document highlights",
-  "Edition 2027 authoring-v14 source contract"
+  "Edition 2027 authoring-v16 source contract"
 ]) {
   if (!readme.includes(token)) {
     throw new Error(`extension README is missing current LSP/package coverage: ${token}`);
@@ -294,9 +295,28 @@ for (const type of ["ZkTransitionProof", "VerificationKeyCommitment", "ExactScri
 if (!snippets["Exact ZK transition"]?.body?.join("\n").includes("zk::require_valid")) throw new Error("Missing exact ZK snippet");
 
 const contract = { schema: "cellscript-source-language-contract-v1", compiler_version: pkg.version,
+  failure_abi: "cellscript-failure-abi-v1",
   edition: "2027", source_semantics: SOURCE_SEMANTICS, identifier_unicode_version: "17.0.0", max_source_bytes: 1048576 };
 assert.equal(requireSourceContract(contract), contract);
+for (const retired of ["v14", "v15"]) {
+  const source_semantics = "cellscript-source-semantics-2027-0.33-authoring-" + retired;
+  assert.throws(() => requireSourceContract({ ...contract, source_semantics }), /source contract mismatch/);
+}
+const declarations = grammar.repository.keywords.patterns.find(p => p.name === "keyword.declaration.cellscript");
+const declaration = new RegExp(declarations.match);
+for (const name of ["pub", "private", "resource", "error"]) assert.ok(declaration.test(name), name);
+for (const name of ["shared", "receipt", "public", "lock_script", "contention"]) {
+  assert.ok(!declaration.test(name), name);
+  for (const {prefix, body} of Object.values(snippets)) {
+    assert.notEqual(prefix, name);
+    assert.ok(!body.some(line => new RegExp(`^\\s*${name}(?:\\s|\\()`).test(line)), name);
+  }
+}
+assert.ok(!snippetsText.includes("contention("));
+assert.match(snippets["Pool Resource"].body[0], /^pub resource .* has store, replace \{$/);
+assert.match(snippets["Claimable Resource"].body[0], / has store, consume claim_to\(.+\) \{$/);
 for (const invalid of [null, {}, {...contract, source_semantics: "cellscript-source-semantics-2027-0.33-authoring-v2"},
+  {...contract, failure_abi: "unknown"}, Object.fromEntries(Object.entries(contract).filter(([key]) => key !== "failure_abi")),
   {...contract, identifier_unicode_version: "16.0.0"}, {...contract, unexpected: true}]) {
   assert.throws(() => requireSourceContract(invalid), /source contract mismatch/);
 }
@@ -313,3 +333,8 @@ assert.ok(snippets["Action"].body[0].includes(", output "));
 assert.ok(!snippets["Action"].body[0].includes("->"), "named Cell outputs use inline roles");
 assert.ok(snippets["Lock Script Policy"].body[0].startsWith("lock "));
 assert.ok(!snippetsText.includes("lock_script "), "retired Lock declaration must not be emitted");
+
+if (process.env.CELLSCRIPT_EDITOR_TEST_CELLC) {
+  const { checkCompiler } = await import("./check-compiler.mjs");
+  await checkCompiler(path.resolve(process.env.CELLSCRIPT_EDITOR_TEST_CELLC), snippets);
+}

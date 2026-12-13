@@ -151,7 +151,11 @@
         },
         {
           "name": "keyword.declaration.cellscript",
-          "match": "\\b(lock_script|resource|shared|receipt|struct|const|enum|flow|action|fn|lock)\\b"
+          "match": "\\b(pub|private|resource|struct|const|enum|error|flow|action|fn|lock)\\b"
+        },
+        {
+          "name": "keyword.other.cellscript",
+          "match": "\\bclaim_to\\b(?=\\s*\\()"
         },
         {
           "name": "keyword.other.cellscript",

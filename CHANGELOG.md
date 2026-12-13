@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Require authoring-v16 for the CLI and language server. Offer resource snippets for pools and claims, with explicit export visibility.
+
 - Use ordinary `action`, `lock` and `require` bodies in explicit Script-group policies.
 - Add successor-relation and group-policy snippets with explicit Type Script, Lock and capacity rules.
 - Highlight group bindings, pooled accounting, creation and retirement with the current authoring vocabulary.

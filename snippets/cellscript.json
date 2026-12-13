@@ -22,29 +22,30 @@
   "Resource": {
     "prefix": "resource",
     "body": [
-      "resource ${1:Token} {",
+      "resource ${1:Token} has store {",
       "    ${2:amount}: ${3:u64},",
       "}"
     ],
-    "description": "Create a CellScript resource"
+    "description": "Declare a module-private resource"
   },
-  "Shared": {
-    "prefix": "shared",
+  "Pool Resource": {
+    "prefix": "resource-pool",
     "body": [
-      "shared ${1:Pool} {",
-      "    ${2:reserve}: ${3:u64},",
+      "pub resource ${1:Pool} has store, replace {",
+      "    ${2:reserve_a}: u128,",
+      "    ${3:reserve_b}: u128,",
       "}"
     ],
-    "description": "Create a CellScript shared state"
+    "description": "Export a replaceable resource with two reserves"
   },
-  "Receipt": {
-    "prefix": "receipt",
+  "Claimable Resource": {
+    "prefix": "resource-claim",
     "body": [
-      "receipt ${1:Grant} {",
-      "    ${2:beneficiary}: ${3:Address},",
+      "resource ${1:Voucher} has store, consume claim_to(${2:Token}) {",
+      "    ${3:amount}: ${4:u64},",
       "}"
     ],
-    "description": "Create a CellScript receipt"
+    "description": "Declare a claimable resource targeting an existing resource"
   },
   "Module": {
     "prefix": "module",
