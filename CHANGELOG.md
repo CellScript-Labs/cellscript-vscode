@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.40.0-alpha.1
 
 - Require authoring-v17 for the CLI and language server. Use explicit destruction policies and declare consume and burn separately.
 - Offer resource snippets for pools and claims, with explicit export visibility.
