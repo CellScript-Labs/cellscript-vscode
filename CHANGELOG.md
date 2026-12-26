@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.40.0-beta.1
+
+- Require the authoring-v18 compiler and language server. Reject older compiler contracts before starting a session.
+- Upgrade the CLI and extension together when moving from Alpha 1.
+
 ## 0.40.0-alpha.1
 
 - Require authoring-v17 for the CLI and language server. Use explicit destruction policies and declare consume and burn separately.
