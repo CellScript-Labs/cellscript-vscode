@@ -277,7 +277,7 @@ for (const token of [
   "selection ranges",
   "document symbols",
   "document highlights",
-  "Edition 2027 authoring-v17 source contract"
+  "Edition 2027 authoring-v18 source contract"
 ]) {
   if (!readme.includes(token)) {
     throw new Error(`extension README is missing current LSP/package coverage: ${token}`);
@@ -298,7 +298,7 @@ const contract = { schema: "cellscript-source-language-contract-v1", compiler_ve
   failure_abi: "cellscript-failure-abi-v1",
   edition: "2027", source_semantics: SOURCE_SEMANTICS, identifier_unicode_version: "17.0.0", max_source_bytes: 1048576 };
 assert.equal(requireSourceContract(contract), contract);
-for (const retired of ["v14", "v15"]) {
+for (const retired of ["v14", "v15", "v17"]) {
   const source_semantics = "cellscript-source-semantics-2027-0.33-authoring-" + retired;
   assert.throws(() => requireSourceContract({ ...contract, source_semantics }), /source contract mismatch/);
 }
