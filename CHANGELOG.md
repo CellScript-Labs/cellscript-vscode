@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.0
+
+- Pair the extension with CellScript 0.40.0 and Edition 2027 authoring-v18.
+
 ## 0.40.0-beta.1
 
 - Require the authoring-v18 compiler and language server. Reject older compiler contracts before starting a session.
